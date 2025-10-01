@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Custom Emoji Generator</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background: #f0f0f0;
+    }
+    #emoji {
+      font-size: 100px;
+      padding: 40px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 30px;
+    }
+    select, input[type="color"] {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎨 Custom Emoji Generator</h1>
+
+  <div id="emoji" style="background-color: #ffffff;">
+    😀
+  </div>
+
+  <div>
+    <label>Eyes:
+      <select id="eyes" onchange="updateEmoji()">
+        <option value="👀">👀</option>
+        <option value="😎">😎</option>
+        <option value="😳">😳</option>
+        <option value="😴">😴</option>
+      </select>
+    </label>
+
+    <label>Mouth:
+      <select id="mouth" onchange="updateEmoji()">
+        <option value="🙂">🙂</option>
+        <option value="😄">😄</option>
+        <option value="😐">😐</option>
+        <option value="🥺">🥺</option>
+        <option value="😠">😠</option>
+      </select>
+    </label>
+
+    <label>Background:
+      <input type="color" id="bgColor" value="#ffffff" onchange="updateEmoji()" />
+    </label>
+  </div>
+
+  <script>
+    function updateEmoji() {
+      const eyes = document.getElementById("eyes").value;
+      const mouth = document.getElementById("mouth").value;
+      const bg = document.getElementById("bgColor").value;
+
+      // Combine the eyes and mouth into a single emoji (just a fun visual, not accurate emoji combo)
+      const combined = eyes[0] + mouth[0] + eyes[1] || eyes;
+
+      const emojiDiv = document.getElementById("emoji");
+      emojiDiv.textContent = combined;
+      emojiDiv.style.backgroundColor = bg;
+    }
+
+    // Initialize on page load
+    updateEmoji();
+  </script>
+
+</body>
+</html>
